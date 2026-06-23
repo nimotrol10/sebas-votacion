@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Encuesta de Sebas</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#1e1e1e;
+    color:white;
+    text-align:center;
+    padding:40px;
+}
+
+.container{
+    max-width:500px;
+    margin:auto;
+    background:#2b2b2b;
+    padding:20px;
+    border-radius:15px;
+}
+
+button{
+    padding:12px 20px;
+    margin:10px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.si{background:#2ecc71;}
+.no{background:#e74c3c;}
+
+.resultados{
+    margin-top:20px;
+    font-size:18px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>¿Sebas debe seguir siendo administrador?</h1>
+
+    <button class="si" onclick="votar('seguir')">
+        Sí, debe seguir
+    </button>
+
+    <button class="no" onclick="votar('irse')">
+        No, que se vaya
+    </button>
+
+    <div class="resultados">
+        <p>Seguir: <span id="seguir">0</span></p>
+        <p>Que se vaya: <span id="irse">0</span></p>
+        <p>Total votos: <span id="total">0</span></p>
+    </div>
+
+    <p id="estado"></p>
+</div>
+
+<script>
+let seguir = Number(localStorage.getItem("seguirTotal")) || 0;
+let irse = Number(localStorage.getItem("irseTotal")) || 0;
+
+actualizar();
+
+function votar(opcion){
+
+    if(localStorage.getItem("yaVoto")){
+        document.getElementById("estado").innerText =
+            "Ya has votado.";
+        return;
+    }
+
+    if(opcion === "seguir"){
+        seguir++;
+        localStorage.setItem("seguirTotal", seguir);
+    }else{
+        irse++;
+        localStorage.setItem("irseTotal", irse);
+    }
+
+    localStorage.setItem("yaVoto", "true");
+
+    actualizar();
+
+    document.getElementById("estado").innerText =
+        "Voto registrado.";
+}
+
+function actualizar(){
+    document.getElementById("seguir").innerText = seguir;
+    document.getElementById("irse").innerText = irse;
+    document.getElementById("total").innerText = seguir + irse;
+}
+</script>
+
+</body>
+</html>
